@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GARCH(1,1) &amp; GJR-GARCH Asymmetric Volatility Forecaster</title>
+<style>
+body{margin:0;padding:28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+background:linear-gradient(155deg,#fdfaf5 0%,#fff4e6 55%,#fae8d0 100%);color:#3d2b1f}
+.wrap{max-width:960px;margin:0 auto}.card{background:#fffcf8;border:1px solid #efd8c2;border-radius:16px;
+padding:20px 22px;margin-bottom:18px;box-shadow:0 8px 24px rgba(124,45,18,.06)}
+h1{margin:0 0 6px;color:#7c2d12;font-size:26px}.sub{color:#785a46;font-size:14px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px 14px}
+.kpi .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#9a3412}
+.kpi .val{font-size:20px;font-weight:700;color:#431407;margin-top:4px}
+</style></head><body><div class="wrap">
+<div class="card">
+  <h1>GARCH(1,1) &amp; GJR-GARCH Asymmetric Volatility Forecaster</h1>
+  <p class="sub">Variance-targeted Quasi-MLE calibration, leverage effect (γ) &amp; dynamic conditional VaR · <b>garch-gjr-volatility-forecaster</b></p>
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">α / γ (Leverage) / β</div><div class="val">0.095 / 0.005 / 0.865</div></div>
+    <div class="kpi"><div class="lbl">Persistence</div><div class="val">0.963</div></div>
+    <div class="kpi"><div class="lbl">Long-Run Ann Vol</div><div class="val">15.01%</div></div>
+    <div class="kpi"><div class="lbl">Next-Day 95% VaR</div><div class="val">1.21%</div></div>
+    <div class="kpi"><div class="lbl">Next-Day 99% VaR</div><div class="val">1.71%</div></div>
+  </div>
+</div>
+<div class="card"><svg viewBox="0 0 860 220" style="width:100%;height:auto;display:block;background:#fffdf9;border:1px solid #f0dfd0;border-radius:12px"><text x="54" y="18" font-size="13" font-weight="700" fill="#7c2d12">GJR-GARCH(1,1) Conditional Annualized Volatility (%) &amp; 20-Day Forecast</text><line x1="54" y1="150.0" x2="838" y2="150.0" stroke="#9a6b4c" stroke-dasharray="4 4"/><text x="834" y="146.0" text-anchor="end" font-size="10" fill="#9a6b4c">Long-Run Vol 15.0%</text><polyline fill="none" stroke="#7c2d12" stroke-width="2.2" points="54.0,114.8 58.9,112.4 63.9,109.1 68.8,117.7 73.7,126.1 78.7,131.5 83.6,127.2 88.5,100.0 93.4,74.2 98.4,86.9 103.3,98.5 108.2,108.5 113.2,111.5 118.1,104.9 123.0,72.2 128.0,84.1 132.9,94.8 137.8,95.7 142.8,100.9 147.7,111.0 152.6,105.4 157.5,115.5 162.5,120.4 167.4,126.6 172.3,131.7 177.3,103.2 182.2,113.6 187.1,122.9 192.1,130.1 197.0,133.0 201.9,140.2 206.9,126.9 211.8,135.5 216.7,140.9 221.6,145.0 226.6,151.9 231.5,146.4 236.4,153.0 241.4,159.3 246.3,146.1 251.2,148.3 256.2,149.6 261.1,152.3 266.0,156.6 271.0,153.9 275.9,159.8 280.8,164.8 285.7,165.7 290.7,151.1 295.6,156.2 300.5,141.0 305.5,146.7 310.4,151.9 315.3,158.3 320.3,163.2 325.2,167.9 330.1,148.1 335.1,143.2 340.0,146.3 344.9,142.0 349.8,126.4 354.8,114.8 359.7,93.9 364.6,100.3 369.6,77.3 374.5,63.2 379.4,76.5 384.4,74.5 389.3,49.1 394.2,60.2 399.2,38.2 404.1,53.0 409.0,60.2 413.9,74.1 418.9,83.9 423.8,78.5 428.7,69.7 433.7,82.1 438.6,64.1 443.5,69.8 448.5,82.8 453.4,94.7 458.3,100.9 463.3,108.5 468.2,118.6 473.1,119.9 478.1,107.3 483.0,113.3 487.9,122.7 492.8,128.0 497.8,131.3 502.7,130.3 507.6,138.3 512.6,144.9 517.5,151.6 522.4,156.3 527.4,162.1 532.3,165.1 537.2,170.0 542.2,171.9 547.1,174.8 552.0,178.8 556.9,178.2 561.9,176.7 566.8,177.1 571.7,174.9 576.7,175.9 581.6,179.9 586.5,173.0 591.5,155.0 596.4,161.2 601.3,153.2 606.3,158.1 611.2,163.8 616.1,155.2 621.0,160.6 626.0,166.0 630.9,169.3 635.8,169.6 640.8,170.0 645.7,158.6 650.6,164.1 655.6,164.5 660.5,168.6 665.4,169.3 670.4,170.8 675.3,174.5 680.2,176.7 685.1,178.6 690.1,174.3 695.0,176.5 699.9,175.3 704.9,175.6 709.8,178.5 714.7,176.6 719.7,178.0 724.6,182.0 729.5,177.6 734.5,180.5 739.4,181.5"/><polyline fill="none" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="6 4" points="739.4,181.5 744.3,179.6 749.2,178.4 754.2,177.2 759.1,176.0 764.0,175.0 769.0,173.9 773.9,173.0 778.8,172.0 783.8,171.1 788.7,170.2 793.6,169.3 798.6,168.6 803.5,167.9 808.4,167.1 813.3,166.4 818.3,165.7 823.2,165.1 828.1,164.5 833.1,164.0 838.0,163.4"/><text x="8" y="34" font-size="10" fill="#8b6b58">29.1%</text><text x="8" y="192" font-size="10" fill="#8b6b58">10.2%</text></svg></div>
+</div></body></html>

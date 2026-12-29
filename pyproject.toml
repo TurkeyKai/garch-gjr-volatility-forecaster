@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "garch-gjr-volatility-forecaster"
+version = "0.1.0"
+description = "Zero-dependency GARCH(1,1) & GJR-GARCH(1,1) asymmetric leverage-effect volatility calibration, multi-step term-structure forecaster, dynamic conditional VaR & warm SVG reports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Kai Teng (TurkeyKai)"}]
+dependencies = []
+
+[project.scripts]
+garch-vol = "garch_vol.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
