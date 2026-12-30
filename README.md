@@ -16,6 +16,19 @@ $$\sigma_t^2 = \omega + \big(\alpha + \gamma \mathbf{1}_{\{r_{t-1}<0\}}\big) r_{
 
 ## Quick Start | 快速开始
 ```bash
-PYTHONPATH=src python3 -m garch_vol --days 400 --horizon 20 --report docs/sample_garch_report.html
+PYTHONPATH=src python3 -m garch_vol --days 400 --horizon 20 --lm-studio --report docs/sample_garch_report.html
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
+
+---
+
+## Step-by-Step Beginner Walkthrough (EN + 中文详解)
+
+1. **Step 1 — Understand Volatility Clustering & Leverage ($\gamma$) (理解波动率聚集与非对称杠杆效应)**  
+   Equity crashes raise next-day volatility far more than rallies of the same size. GJR-GARCH adds $\gamma \mathbf{1}_{\{r_{t-1}<0\}} r_{t-1}^2$ so negative returns trigger a larger variance jump.
+2. **Step 2 — Variance-Targeted Quasi-MLE Calibration (`fit_gjr_garch`) (方差目标化准极大似然标定)**  
+   By setting $\omega = \hat{\sigma}^2(1 - \alpha - \gamma/2 - \beta)$ and maximizing the Gaussian log-likelihood over $(\alpha, \gamma, \beta)$ subject to stationarity ($\text{Persistence} < 1$), we obtain stable parameters with zero external libraries.
+3. **Step 3 — Multi-Step Term Structure & Conditional VaR (多步波动率期限结构与动态条件 VaR)**  
+   Forecast conditional variance $k$ days ahead ($h_{t+k} = \omega + \text{Persistence} \cdot h_{t+k-1}$) and convert next-day volatility into 95% and 99% conditional Value-at-Risk.
+4. **Step 4 — Local LM Studio Volatility Desk Memo (`--lm-studio`) (本地 LM Studio 波动率风控简报)**  
+   Pass `--lm-studio` to query your local LM Studio server (`http://localhost:1234/v1/chat/completions`) for a concise volatility-sizing and hedging memo — automatically falling back to a deterministic offline summary when LM Studio is stopped.
