@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
-from garch_vol import fit_gjr_garch, render_garch_report_html, simulate_gjr_garch_returns
+from garch_vol import fit_gjr_garch, generate_vol_desk_memo, render_garch_report_html, simulate_gjr_garch_returns
+from garch_vol.cli import main as cli_main
 
 
 class TestGJRGarch(unittest.TestCase):
@@ -48,6 +51,30 @@ class TestGJRGarch(unittest.TestCase):
             self.assertTrue(out.exists())
             self.assertIn("<svg", html)
             self.assertIn("GJR-GARCH", html)
+
+    def test_lm_studio_vol_memo_live_mock(self) -> None:
+        fit = fit_gjr_garch(simulate_gjr_garch_returns(n_days=250, seed=42))
+        fake_resp = MagicMock()
+        fake_resp.__enter__.return_value = fake_resp
+        fake_resp.read.return_value = json.dumps(
+            {"model": "qwen2.5-14b-instruct", "choices": [{"message": {"content": "Desk memo: trim gross exposure on vol spike."}}]}
+        ).encode("utf-8")
+        with patch("urllib.request.urlopen", return_value=fake_resp):
+            memo = generate_vol_desk_memo(fit, base_url="http://localhost:1234/v1")
+        self.assertEqual(memo.source, "lm_studio")
+        self.assertIn("trim gross exposure", memo.memo)
+
+    def test_lm_studio_vol_memo_offline_fallback(self) -> None:
+        fit = fit_gjr_garch(simulate_gjr_garch_returns(n_days=250, seed=42))
+        with patch("urllib.request.urlopen", side_effect=OSError("offline")):
+            memo = generate_vol_desk_memo(fit, base_url="http://127.0.0.1:9/v1")
+        self.assertEqual(memo.source, "offline_fallback")
+        self.assertIn("Volatility Desk GJR-GARCH Risk Memo", memo.memo)
+
+    def test_cli_with_lm_studio_flag(self) -> None:
+        with patch("urllib.request.urlopen", side_effect=OSError("offline")):
+            rc = cli_main(["--days", "220", "--horizon", "10", "--lm-studio"])
+        self.assertEqual(rc, 0)
 
 
 if __name__ == "__main__":
